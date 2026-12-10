@@ -1,0 +1,390 @@
+/*
+Theme Name: Astra Child
+Author: RAZAKAHARITSIMBA ANDRY MAHEFA
+Description: Thème enfant KandraHub - Portail Carrières & Espace RH
+Version: 1.1.0
+Template: astra
+*/
+
+/* ==========================================================================
+   1. VARIABLES & BASE GLOBALE (Charte KandraHub + Police Montserrat)
+   ========================================================================== */
+:root {
+    --kh-font: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+    --kh-blue: #0066e6;
+    --kh-blue-dark: #0052cc;
+    --kh-gradient: linear-gradient(110deg, #1d3b9e 0%, #0066e6 55%, #38bdf8 100%);
+    --kh-dark: #0f172a;
+    --kh-text: #334155;
+    --kh-muted: #64748b;
+    --kh-bg: #f8fafc;
+    --kh-border: #e2e8f0;
+    --kh-radius: 16px;
+    --kh-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.07);
+}
+
+body.oe-rh-body,
+body.oe-rh-body * {
+    font-family: var(--kh-font);
+}
+
+body.oe-rh-body {
+    background-color: var(--kh-bg);
+    color: var(--kh-text);
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ==========================================================================
+   2. NAVBAR ESPACE RH (Même bleu vif #0066e6 que le header public)
+   ========================================================================== */
+.oe-rh-navbar {
+    background-color: var(--kh-blue);
+    color: #ffffff;
+    padding: 12px 28px;
+    box-shadow: 0 4px 14px rgba(0, 102, 230, 0.18);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+.oe-rh-nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.oe-rh-brand a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.oe-rh-brand img {
+    display: block;
+    height: 44px;
+    width: auto;
+}
+
+.oe-rh-pill {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 99px;
+    letter-spacing: 0.05em;
+}
+
+.oe-rh-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.oe-rh-nav-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 9px 15px;
+    border-radius: 8px;
+    transition: background 0.2s ease;
+}
+
+.oe-rh-nav-links a:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.oe-rh-nav-links a.oe-nav-add {
+    background: #ffffff;
+    color: var(--kh-blue) !important;
+}
+
+.oe-rh-nav-links a.oe-nav-add:hover {
+    background: #eff6ff;
+}
+
+.oe-rh-logout {
+    background: rgba(15, 23, 42, 0.25) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.oe-rh-logout:hover {
+    background: #dc2626 !important;
+    border-color: #dc2626;
+}
+
+.oe-rh-main {
+    flex: 1;
+    padding: 40px 20px;
+}
+
+.oe-rh-footer {
+    background: #ffffff;
+    border-top: 1px solid var(--kh-border);
+    text-align: center;
+    padding: 18px;
+    font-size: 13px;
+    color: var(--kh-muted);
+}
+
+/* ==========================================================================
+   3. PAGE DE CONNEXION RH (Carte blanche + bandeau dégradé KandraHub)
+   ========================================================================== */
+.oe-login-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 65vh;
+}
+
+.oe-login-box {
+    width: 100%;
+    max-width: 440px;
+    background: #ffffff;
+    border-radius: var(--kh-radius);
+    border: 1px solid var(--kh-border);
+    box-shadow: var(--kh-shadow);
+    overflow: hidden;
+    padding: 0 0 35px 0;
+}
+
+.oe-login-box h1 {
+    background: var(--kh-gradient);
+    color: #ffffff;
+    margin: 0 0 12px 0;
+    padding: 28px 24px;
+    font-size: 22px;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: -0.01em;
+}
+
+.oe-login-subtitle {
+    text-align: center;
+    color: var(--kh-muted);
+    font-size: 14px;
+    margin: 0 24px 24px 24px;
+}
+
+.oe-login-box form,
+.oe-login-box .oe-alert-error,
+.oe-login-box .oe-alert-success,
+.oe-login-box > a {
+    margin-left: 32px;
+    margin-right: 32px;
+}
+
+.oe-form-group {
+    margin-bottom: 18px;
+}
+
+.oe-form-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: var(--kh-dark);
+}
+
+.oe-form-group input[type="text"],
+.oe-form-group input[type="password"] {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 15px;
+    background: #f8fafc;
+    transition: all 0.2s ease;
+}
+
+.oe-form-group input:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: var(--kh-blue);
+    box-shadow: 0 0 0 3px rgba(0, 102, 230, 0.14);
+}
+
+.oe-form-remember {
+    margin-bottom: 22px;
+    font-size: 14px;
+    color: #475569;
+}
+
+.oe-btn-submit,
+.oe-btn-primary {
+    background: var(--kh-blue);
+    color: #ffffff !important;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none !important;
+    display: inline-block;
+    transition: all 0.2s ease;
+}
+
+.oe-btn-submit { width: 100%; }
+
+.oe-btn-submit:hover,
+.oe-btn-primary:hover {
+    background: var(--kh-blue-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(0, 102, 230, 0.25);
+}
+
+/* ==========================================================================
+   4. TABLEAU DE BORD CRUD (Alignement 1 ligne + Titres en UPPERCASE)
+   ========================================================================== */
+.oe-dashboard {
+    max-width: 1250px; /* Légèrement élargi pour que tout tienne confortablement */
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 34px;
+    border-radius: var(--kh-radius);
+    border: 1px solid var(--kh-border);
+    box-shadow: var(--kh-shadow);
+}
+
+.oe-dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 26px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--kh-border);
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.oe-dashboard-header h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--kh-dark);
+    border-left: 4px solid var(--kh-blue);
+    padding-left: 12px;
+}
+
+.oe-subtitle {
+    margin: 6px 0 0 16px;
+    color: var(--kh-muted);
+    font-size: 14px;
+}
+
+.oe-table-responsive {
+    overflow-x: auto;
+    border: 1px solid var(--kh-border);
+    border-radius: 12px;
+}
+
+.oe-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.oe-table th,
+.oe-table td {
+    padding: 15px 14px;
+    border-bottom: 1px solid var(--kh-border);
+    vertical-align: middle;
+}
+
+.oe-table th {
+    background: #f8fafc;
+    color: var(--kh-muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap; /* Empêche "DATE LIMITE" de passer sur 2 lignes */
+}
+
+.oe-table tbody tr:last-child td { border-bottom: none; }
+.oe-table tbody tr:hover { background-color: #f8fafc; }
+
+/* Colonne 1 : Référence toujours sur 1 seule ligne */
+.oe-table td:first-child {
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+/* Colonne 2 : Intitulé du poste en UPPERCASE propre */
+.oe-post-title {
+    color: var(--kh-dark);
+    font-weight: 700;
+    font-size: 13.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-block;
+    line-height: 1.4;
+}
+
+.oe-post-title:hover {
+    color: var(--kh-blue);
+}
+
+/* Colonne 3 : Date limite sur 1 seule ligne */
+.oe-table td:nth-child(3) {
+    white-space: nowrap;
+    font-size: 13.5px;
+}
+
+/* Colonne 4 : Badge statut toujours sur 1 seule ligne */
+.oe-badge {
+    padding: 5px 12px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap; /* Empêche "En ligne" de se couper */
+    display: inline-block;
+}
+.oe-badge-green { background: #dcfce7; color: #166534; }
+.oe-badge-gray { background: #f1f5f9; color: #475569; }
+
+/* Colonne 5 : Les 3 boutons CRUD alignés côte à côte sur 1 seule ligne */
+.oe-actions {
+    white-space: nowrap;
+    width: 1%; /* Force la colonne à s'adapter exactement à la largeur des 3 boutons */
+}
+
+.oe-btn-sm {
+    padding: 6px 11px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    text-decoration: none !important;
+    font-weight: 600;
+    margin-right: 5px;
+    display: inline-block;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+}
+
+.oe-btn-sm:last-child {
+    margin-right: 0;
+}
+
+.oe-btn-edit { background: #eff6ff; color: var(--kh-blue) !important; }
+.oe-btn-edit:hover { background: #dbeafe; }
+
+.oe-btn-toggle { background: #f1f5f9; color: var(--kh-text) !important; }
+.oe-btn-toggle:hover { background: #e2e8f0; }
+
+.oe-btn-delete { background: #fef2f2; color: #dc2626 !important; }
+.oe-btn-delete:hover { background: #fee2e2; }
+

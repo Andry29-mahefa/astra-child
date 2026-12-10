@@ -1,0 +1,11 @@
+{
+  "apiVersion": 3,
+  "name": "acf/temoignage",
+  "title": "Témoignage",
+  "category": "text",
+  "icon": "format-quote",
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "apiVersion": 3,
+  "name": "acf/liste-documents-rh",
+  "title": "Liste des documents RH",
+  "category": "widgets",
+  "icon": "media-document",
+  "supports": { "align": [ "wide", "full" ], "anchor": true },
+  "style": "file:./style.css",
+  "acf": {
+    "mode": "preview",
+    "renderTemplate": "render.php"
+  }
+}

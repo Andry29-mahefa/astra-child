@@ -1,0 +1,36 @@
+
+{
+    "apiVersion": 3,
+    "name": "acf/liste-offres",
+    "title": "Liste des offres d'emploi",
+    "description": "Affiche automatiquement les offres d'emploi publiées.",
+    "category": "widgets",
+    "icon": "list-view",
+    "keywords": [
+        "offres",
+        "emploi",
+        "recrutement",
+        "carrière"
+    ],
+    "acf": {
+        "mode": "preview",
+        "renderTemplate": "render.php"
+    },
+    "supports": {
+        "align": ["wide", "full"],
+        "anchor": true,
+        "spacing": {
+            "margin": true,
+            "padding": true
+        }
+    },
+    
+"attributes": {
+    "perPage": {
+        "type": "number",
+        "default": 6
+    }
+},
+
+    "style": "file:./style.css"
+}
