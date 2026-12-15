@@ -1,4 +1,3 @@
-
 /* =========================================
    LISTE DES OFFRES
 ========================================= */
@@ -25,8 +24,228 @@
 
 .oe-listing-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
     gap: 24px;
+}
+
+/* MISE EN PAGE : FILTRES + RÉSULTATS */
+
+.oe-listing-layout {
+    display: grid;
+    grid-template-columns: 290px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+}
+
+.oe-listing-main {
+    min-width: 0;
+}
+
+.oe-listing-count {
+    margin: 0 0 18px;
+    color: var(--oe-muted);
+    font-size: 14px;
+}
+
+.oe-listing-count strong {
+    color: var(--oe-ink);
+}
+
+/* FILTRES */
+
+.oe-filtres-col {
+    position: sticky;
+    top: 24px;
+}
+
+.oe-filtres {
+    background: #fff;
+    border: 1px solid var(--oe-line);
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, .04);
+}
+
+.oe-filtres summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding: 18px 22px;
+
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--oe-ink);
+
+    cursor: pointer;
+    list-style: none;
+}
+
+.oe-filtres summary::-webkit-details-marker {
+    display: none;
+}
+
+.oe-filtres-count {
+    min-width: 24px;
+    padding: 2px 8px;
+
+    background: var(--oe-primary);
+    color: #fff;
+
+    border-radius: 999px;
+
+    font-size: 12px;
+    text-align: center;
+}
+
+.oe-filtres-form {
+    padding: 0 22px 22px;
+}
+
+.oe-f-groupe {
+    margin: 0 0 18px;
+    padding: 0;
+    border: 0;
+}
+
+.oe-f-groupe > label,
+.oe-f-groupe > legend {
+    display: block;
+    padding: 0;
+    margin-bottom: 8px;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--oe-muted);
+}
+
+.oe-f-groupe input[type="search"],
+.oe-f-groupe select {
+    width: 100%;
+    padding: 10px 12px;
+
+    background: #fff;
+    color: var(--oe-ink);
+
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+
+    font: inherit;
+    font-size: 14px;
+
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.oe-f-groupe input[type="search"]:focus,
+.oe-f-groupe select:focus {
+    outline: none;
+    border-color: var(--oe-primary);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, .15);
+}
+
+.oe-f-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 6px 0;
+
+    font-size: 14px;
+    color: #334155;
+
+    cursor: pointer;
+}
+
+.oe-f-check input {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    accent-color: var(--oe-primary);
+}
+
+.oe-f-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.oe-f-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 11px 20px;
+
+    background: var(--oe-primary);
+    color: #fff !important;
+
+    border: 0;
+    border-radius: 9px;
+
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+
+    text-decoration: none !important;
+    cursor: pointer;
+
+    transition: background .2s ease;
+}
+
+.oe-f-btn:hover {
+    background: var(--oe-primary-dark);
+}
+
+.oe-f-btn-lien {
+    margin-top: 20px;
+}
+
+.oe-f-reset {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--oe-muted);
+    text-decoration: underline;
+}
+
+.oe-f-reset:hover {
+    color: var(--oe-primary);
+}
+
+/* PAGINATION */
+
+.oe-listing-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 32px;
+}
+
+.oe-listing-pagination .page-numbers {
+    padding: 8px 14px;
+
+    background: #fff;
+    color: var(--oe-ink);
+
+    border: 1px solid var(--oe-line);
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.oe-listing-pagination a.page-numbers:hover {
+    border-color: var(--oe-primary);
+    color: var(--oe-primary);
+}
+
+.oe-listing-pagination .page-numbers.current {
+    background: var(--oe-primary);
+    border-color: var(--oe-primary);
+    color: #fff;
 }
 
 /* CARTE */
@@ -277,6 +496,24 @@
 }
 
 /* RESPONSIVE */
+
+/* Tablette / mobile : les filtres passent au-dessus de la liste et se replient */
+@media (max-width: 980px) {
+    .oe-listing-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .oe-filtres-col {
+        position: static;
+    }
+}
+
+/* Grand écran : le panneau de filtres reste toujours ouvert */
+@media (min-width: 981px) {
+    .oe-filtres summary {
+        pointer-events: none;
+    }
+}
 
 @media (max-width: 850px) {
     .oe-listing-grid {
